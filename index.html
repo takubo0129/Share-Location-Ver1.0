@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Share Location</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Kalam&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <!-- オープニングロゴ -->
+<div id="splash-screen">
+    <img src="Share Location.png" alt="Share Location Logo" />
+  </div>
+  
+  <header>
+    <h1>📷Share Location🛞</h1>
+  </header>
+
+  <main>
+    <section id="how-it-works">
+        <h2>📌 Share Locationとは</h2>
+        <p>「今この場所にいるよ！」を写真と一緒にシェアすることで、ツーリングや旅先での偶然の出会いや記録を残せます。</p>
+      
+        <h2>機能は超単純！！</h2>
+        <div class="flow-chart">
+          <div class="step">
+            <img src="step1.png" alt="写真を撮る" />
+            <p>📷 写真を撮る</p>
+          </div>
+          <div class="step">
+            <img src="map.png" alt="現在地を取得" />
+            <p>📍 現在地を取得</p>
+          </div>
+          <div class="step">
+            <img src="step2.png" alt="投稿する" />
+            <p>📝 投稿する</p>
+          </div>
+        </div>
+      
+        <p class="note">※位置は自動で住所に変換され、誰でも見られる掲示板に表示されます。</p>
+      </section>
+
+      <section id="app-guide">
+        <h2>🧭 Share Locationの使い方</h2>
+        <div class="step-flow">
+         
+          <div class="step">
+            <img src="step1.png" alt="自撮り" />
+            <p>景色とバイクを自撮り📸</p>
+          </div>
+          <div class="step">
+            <img src="step2.png" alt="投稿" />
+            <p>「投稿」ボタンをタップ！</p>
+          </div>
+          <div class="step">
+            <img src="step3.png" alt="女友達が気づく" />
+            <p>友達が投稿を見つける👀</p>
+          </div>
+          <div class="step">
+            <img src="step4.png" alt="合流する" />
+            <p>投稿場所で合流！</p>
+          </div>
+        </div>
+      </section>
+      
+      
+    <!-- 現在地取得 -->
+    <section id="location-section" class="card">
+      <h2>現在地を取得</h2>
+      <button id="get-location-btn">📍現在地を取得する</button>
+      <p id="location-result">※位置情報はここに表示されます</p>
+    </section>
+
+    <!-- 投稿フォーム -->
+    <section id="post-form-section" class="card">
+      <h2>新しい投稿</h2>
+      <form id="post-form">
+        <div class="form-group">
+          <label for="photo">📷 写真（必須）</label>
+          <input
+            type="file"
+            id="photo"
+            accept="image/*"
+            capture="environment"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="comment">💬 コメント</label>
+          <textarea id="comment" rows="3" placeholder="自由にどうぞ"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="until-time">⏰ 何時まで？</label>
+          <input type="time" id="until-time" required />
+        </div>
+
+        <div class="form-group">
+          <button type="submit" id="submit-btn" disabled>🚀 投稿する</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 投稿一覧 -->
+    <section id="post-list-section" class="card">
+      <h2>投稿一覧</h2>
+      <div id="post-list">
+        <p>※ここに投稿が表示されます</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Share Location</p>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    const steps = document.querySelectorAll(".step");
+  
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = 1;
+            entry.target.style.transform = "translateY(0)";
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+  
+    steps.forEach(step => observer.observe(step));
+  </script>
+  
+</body>
+</html>

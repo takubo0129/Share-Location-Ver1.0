@@ -1,0 +1,317 @@
+/* スプラッシュスクリーン */
+#splash-screen {
+    position: fixed;
+    inset: 0;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeOut 1.5s ease-out 2s forwards;
+  }
+  
+  #splash-screen img {
+    width: 180px;
+    height: auto;
+    opacity: 0;
+    animation: fadeIn 1s ease-out 0.2s forwards;
+  }
+  
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes fadeOut {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    background: linear-gradient(to bottom, #e0e0e0, #ffffff);
+    color: #222;
+  }
+  
+  .post-card {
+    background-color: #ffffff;
+    border-left: 4px solid #4CAF50;
+    margin: 1rem auto;
+    padding: 1rem;
+    border-radius: 10px;
+    max-width: 500px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+  body {
+    background: linear-gradient(to bottom, #b3e5cc, #e6f3f1); /* 淡い緑系 */
+  }
+  
+  body {
+    background: 
+      linear-gradient(to bottom, rgba(179, 229, 204, 0.9), rgba(230, 243, 241, 0.9)),
+      url("mountain-road.png") center/cover no-repeat fixed;
+    font-family: sans-serif;
+    color: #222;
+  }
+  
+  .post-card {
+    background-color: #fffef9;
+    border: 2px solid #c0b283; /* クラフト紙風 */
+    border-radius: 10px;
+    padding: 1rem;
+    margin: 1rem auto;
+    max-width: 500px;
+    box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.1);
+    font-family: 'Helvetica Neue', sans-serif;
+  }
+  
+  .post-card img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+  }
+  
+  button {
+    background-color: #4CAF50; /* 緑系ベース */
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  button:hover {
+    background-color: #388e3c;
+  }
+  
+  .post-card p {
+    margin: 0.4rem 0;
+  }
+  
+  .post-card p strong {
+    color: #3e4e2c;
+  }
+  
+  .post-card p:nth-of-type(1)::before {
+    content: "📍 ";
+    margin-right: 4px;
+  }
+  
+  button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.3s;
+  }
+  
+  button:hover {
+    background-color: #388e3c;
+    transform: scale(1.03);
+  }
+  
+  button::before {
+    content: "⛺️ ";
+    font-size: 1.2em;
+    margin-right: 4px;
+  }
+  
+  #post-form-section {
+    background-color: #fefaf0;
+    border: 2px dashed #c0a96f;
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem;
+    max-width: 550px;
+    margin-inline: auto;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+
+  section {
+    margin: 2rem auto;
+    padding: 1rem;
+    max-width: 600px;
+  }
+  
+  .form-group {
+    margin-bottom: 1.2rem;
+  }
+  
+  .post-card + .post-card {
+    margin-top: 1.5rem;
+  }
+  
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-bottom: 1rem;
+    color: #777;
+    font-size: 0.85rem;
+  }
+  
+  button {
+    margin-top: 1rem;
+  }
+  
+  header h1 {
+    font-family: 'Kalam', cursive;
+    font-size: 2.5rem;
+    text-align: center;
+    margin-top: 2rem;
+    color: #2f3d23;
+    text-shadow: 2px 2px 3px rgba(0,0,0,0.1);
+    letter-spacing: 1.5px;
+    position: relative;
+  }
+  
+  header h1::before {
+    content: "📍";
+    position: absolute;
+    left: -1.5rem;
+    top: 0;
+  }
+  
+  label {
+    font-family: 'Kalam', cursive;
+    font-size: 1rem;
+    color: #4d4d3d;
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+  
+  input, textarea {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1rem;
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-bottom: 1rem;
+  }
+
+  section {
+    margin: 3rem auto;
+    padding: 1.5rem;
+    max-width: 600px;
+  }
+  
+  button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.3s;
+    font-family: 'Quicksand', sans-serif;
+    letter-spacing: 0.5px;
+    border-bottom: 3px solid #3c8c3f;
+  }
+  
+  button:hover {
+    background-color: #3e8e41;
+    transform: scale(1.04);
+  }
+  
+  #how-it-works {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 2rem;
+    margin: 2rem auto;
+    border-radius: 12px;
+    max-width: 700px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    font-family: 'Quicksand', sans-serif;
+    text-align: center;
+  }
+  
+  .flow-chart {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    gap: 1rem;
+  }
+  
+  .step {
+    flex: 1 1 150px;
+    text-align: center;
+  }
+  
+  .step img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 0.5rem;
+  }
+  
+  .note {
+    font-size: 0.9rem;
+    color: #555;
+    margin-top: 1rem;
+  }
+  
+  #app-guide {
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 3rem 1rem;
+    text-align: center;
+    font-family: 'Quicksand', sans-serif;
+    margin: 3rem auto;
+    max-width: 1200px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  
+  #app-guide h2 {
+    font-size: 2rem;
+    color: #2e3c1f;
+    margin-bottom: 2rem;
+  }
+  
+  .step-flow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+  }
+  
+  .step {
+    width: 160px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+  }
+  
+  .step img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  
+  .step p {
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    color: #333;
+  }
+  
