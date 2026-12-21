@@ -1,13 +1,15 @@
 {
   "name": "share-location-prototype",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "private": true,
-  "description": "同じSpotへの短時間チェックインと相互Hiを検証するShare Location事業プロトタイプ",
+  "description": "神奈川の実在スポットで、停車中のライダー同士が相互Hiから会話を試せるブラウザデモ",
   "scripts": {
     "serve": "php -S 127.0.0.1:4173 router.php",
     "test:e2e": "playwright test --project=chromium",
     "test": "playwright test",
-    "screenshots": "node scripts/screenshots.cjs"
+    "screenshots": "node scripts/screenshots.cjs",
+    "revision": "node scripts/revision.cjs",
+    "pretest": "node scripts/revision.cjs --check"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

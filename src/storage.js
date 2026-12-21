@@ -1,4 +1,6 @@
-import { currentUser, getSpot, safeImage, seedPosts } from "./catalog.js";
+import { seedPosts } from "./demo.js?v=91d7276faad4";
+import { readProfile } from "./profile.js?v=066ca374ebbb";
+import { currentUser, getSpot, safeImage, intents } from "./catalog.js?v=ff7a47d0a979";
 
 export const STORAGE_KEY = "share-location-prototype-v3";
 
@@ -10,8 +12,6 @@ export function createDefaultState() {
     seedStartedAt: Date.now(),
     onboardingComplete: false,
     phoneVerifiedDemo: false,
-    scenario: "first-use",
-    prototypeLocationSpotId: null,
     userPost: null,
     hi: {},
     incomingHi: [],
@@ -20,10 +20,6 @@ export function createDefaultState() {
     chats: {},
     pendingFeedback: null,
     feedback: [],
-    alertSpotIds: [],
-    offerClaimed: false,
-    partnerInterest: false,
-    events: [],
   };
 }
 
@@ -36,23 +32,16 @@ export function loadState() {
       ...fallback,
       onboardingComplete: saved.onboardingComplete === true,
       phoneVerifiedDemo: saved.phoneVerifiedDemo === true,
-      scenario: typeof saved.scenario === "string" ? saved.scenario : fallback.scenario,
-      prototypeLocationSpotId: getSpot(saved.prototypeLocationSpotId)?.id || null,
       stamps: stringArray(saved.stamps).filter(getSpot),
       seedStartedAt: saved.userPost && Number.isFinite(saved.seedStartedAt) ? saved.seedStartedAt : Date.now(),
-      profile: typeof saved.profile?.name === "string" && typeof saved.profile?.vehicle === "string"
-        ? { name: saved.profile.name.slice(0, 16), vehicle: saved.profile.vehicle.slice(0, 30) } : null,
-      offerClaimed: saved.offerClaimed === true,
-      partnerInterest: saved.partnerInterest === true,
+      profile: saved.profile && typeof saved.profile === "object" ? readProfile(saved.profile) : null,
       userPost: validUserPost(saved.userPost) ? saved.userPost : null,
       hi: normalizeHi(saved.hi),
       incomingHi: stringArray(saved.incomingHi),
       blockedUserIds: stringArray(saved.blockedUserIds),
       reports: Array.isArray(saved.reports) ? saved.reports.slice(-50) : [],
       chats: normalizeChats(saved.chats),
-      feedback: Array.isArray(saved.feedback) ? saved.feedback.slice(-50) : [],
-      alertSpotIds: stringArray(saved.alertSpotIds),
-      events: Array.isArray(saved.events) ? saved.events.slice(-100) : [],
+      feedback: Array.isArray(saved.feedback) ? saved.feedback.slice(-50).filter(Boolean).map(({ result, targetUserId, id }) => ({ result, targetUserId, id })) : [],
     };
   } catch {
     console.warn("保存状態を読み込めなかったため初期状態を使います");
@@ -62,13 +51,13 @@ export function loadState() {
 
 function normalizeHi(value) {
   if (!value || typeof value !== "object") return {};
-  return Object.fromEntries(Object.entries(value).filter(([id, status]) => seedPosts.some((post) => post.id === id) && ["sent", "mutual", "expired"].includes(status)));
+  return Object.fromEntries(Object.entries(value).filter(([id, status]) => seedPosts.some((post) => post.id === id) && ["sent", "mutual", "expired", "dismissed"].includes(status)));
 }
 
 function normalizeChats(value) {
   if (!value || typeof value !== "object") return {};
   return Object.fromEntries(Object.entries(value).flatMap(([id, chat]) => {
-    if (!chat || typeof chat !== "object" || typeof id !== "string" || typeof chat.targetUserId !== "string" || typeof chat.postId !== "string" || !Number.isFinite(chat.expiresAt) || !Array.isArray(chat.messages)) return [];
+    if (id !== `chat-${chat?.targetUserId}` || !chat || typeof chat !== "object" || typeof id !== "string" || typeof chat.targetUserId !== "string" || typeof chat.postId !== "string" || !Number.isFinite(chat.expiresAt) || !Array.isArray(chat.messages)) return [];
     if (!seedPosts.some((post) => post.id === chat.postId && post.userId === chat.targetUserId && post.spotId === chat.spotId)) return [];
     const messages = chat.messages.filter((message) => message && ["me", "them", "system"].includes(message.from) && typeof message.text === "string").slice(-50).map((message) => ({ from: message.from, text: message.text.slice(0, 120), at: String(message.at || "") }));
     return [[id, { ...chat, id, messages }]];
@@ -76,23 +65,20 @@ function normalizeChats(value) {
 }
 
 function validUserPost(post) {
-  return Boolean(post && typeof post === "object" && typeof post.id === "string" && post.userId === currentUser.id && typeof post.spotId === "string" && Number.isFinite(post.expiresAt) && getSpot(post.spotId));
+  return Boolean(post && typeof post === "object" && typeof post.id === "string" && post.userId === currentUser.id && typeof post.spotId === "string" && intents.includes(post.intent) && Number.isFinite(post.createdAt) && Number.isFinite(post.expiresAt) && post.expiresAt - post.createdAt <= 60 * 60_000 && getSpot(post.spotId));
 }
 
 function stringArray(value) {
   return Array.isArray(value) ? [...new Set(value.filter((item) => typeof item === "string").slice(-100))] : [];
 }
 
-export function track(state, name, payload = {}) {
-  const allowedKeys = new Set(["spotId", "result", "reason", "source", "lengthBucket", "campaignId"]);
-  const safePayload = Object.fromEntries(Object.entries(payload).filter(([key, value]) => allowedKeys.has(key) && ["string", "number", "boolean"].includes(typeof value)));
-  state.events.push({ name, at: Date.now(), scenario: state.scenario, ...safePayload });
-  state.events = state.events.slice(-100);
-}
-
 export function saveState(state) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    // No visit timestamps or playback controls survive checkout.
+    const record = { ...state };
+    delete record.pendingFeedback;
+    if (!state.userPost) delete record.seedStartedAt;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
     return true;
   } catch {
     return false;

@@ -1,10 +1,24 @@
-# ビジュアル素材
+# ビジュアル素材と画面キャプチャ
 
-初代の黄色いライダーのイラストをガイドに再利用しました。地図とスポット画像は組み込みの画像生成ツールで新規作成したデモ素材です。実在施設の写真や正確な道路情報としては扱いません。ロゴマークとヘルメット、地図のピンはSVGで実装しています。
+初代の黄色いライダーのイラスト（step1・step3・step4）を操作ガイドに引き継いでいます。ロゴマーク、ヘルメット、地図のピンのアイコンはSVGです。
 
-## イラスト地図
+## 今回のデモ用の愛車画像
 
-出力をWebPに変換して [assets/kanagawa.webp](../assets/kanagawa.webp) に保存しました。地名やピンはアプリ側で重ねています。
+画像生成ツールでバイクのある風景を4場面作り、分割してWebPに変換しました。施設の紹介写真や実際のチェックイン記録としては使用しません。車種や年式、細部の仕様とは異なる場合があります。
+
+| 画像 | 使い方 |
+| --- | --- |
+| [sample.webp](../assets/sample.webp) | 投稿を手元の写真なしで試せるサンプル |
+| [aya.webp](../assets/aya.webp) | AYAの投稿 |
+| [yuma.webp](../assets/yuma.webp) | YUMAの投稿 |
+| [ren.webp](../assets/ren.webp) | RENの投稿 |
+| [cafe.webp](../assets/cafe.webp)・[shonan.webp](../assets/shonan.webp) | 旧版の生成素材をSORA・KAI の投稿に再利用 |
+
+[画面キャプチャ](screenshots/) は [撮影スクリプト](../scripts/screenshots.cjs) がローカルのアプリを新しいブラウザコンテキストで操作して作成します。PC幅1,440px、スマートフォン幅390px、開始時刻10時30分（日本時間）です。写真・人物・時刻・人数はデモ用です。現在の地図には [地理データ](map.md) を用いています。
+
+## 旧版の生成素材の記録
+
+旧版で使用した [イラスト地図](../assets/kanagawa.webp) は現在のマップでは読み込みません。
 
 <details>
 <summary>使用したプロンプト</summary>
@@ -13,7 +27,7 @@ Create a single textless beautifully designed Japanese illustrated road map, lan
 
 </details>
 
-## スポットと提携店舗
+### 旧版の風景画像
 
 4つのシーンを分割し、[湘南](../assets/shonan.webp)、[宮ヶ瀬](../assets/miyagase.webp)、[箱根](../assets/hakone.webp)、[カフェ](../assets/cafe.webp) のWebPとして保存しました。
 

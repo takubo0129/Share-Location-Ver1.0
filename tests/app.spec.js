@@ -35,8 +35,8 @@ async function chooseScenario(page, scenario) {
 }
 
 async function openShonan(page) {
-  await page.locator('.spot-card[data-spot-id="shonan-base"]').click();
-  await expect(page.locator("#spot-dialog-title")).toHaveText("湘南ライダーベース");
+  await page.locator('.spot-card[data-spot-id="chigasaki"]').click();
+  await expect(page.locator("#spot-dialog-title")).toHaveText("道の駅 湘南ちがさき");
 }
 
 async function assertNoCoordinates(value) {
@@ -63,7 +63,7 @@ test("初回同意を終えるまで開始できず、オンボーディング�
   await expect(page.locator("#share-dialog")).toBeVisible();
   expect(state.onboardingComplete).toBe(true);
   expect(state.phoneVerifiedDemo).toBe(true);
-  expect(state.prototypeLocationSpotId).toBe("shonan-base");
+  expect(state.prototypeLocationSpotId).toBeUndefined();
   expect(await page.evaluate(() => window.__geoCalls)).toBe(0);
 });
 
@@ -77,20 +77,18 @@ test("Spot外では個人カードをDOMに出さず、0人Spotを正直に表�
   await expect(page.locator("#spot-dialog [data-say-hi]")).toHaveCount(0);
   await page.locator("#spot-dialog [data-close-dialog]").click();
 
-  const emptyCard = page.locator('.spot-card[data-spot-id="miyagase-stop"]');
-  await expect(emptyCard).toContainText("現在0人");
+  const emptyCard = page.locator('.spot-card[data-spot-id="miyagase"]');
+  await expect(emptyCard).toContainText("デモ 0人");
   await expect(emptyCard.locator(".rider-count strong")).toHaveText("0");
   await emptyCard.click();
-  await expect(page.locator(".empty-posts--window")).toContainText("現在のチェックインは0人です");
-  await page.locator('[data-request-alert="miyagase-stop"]').click();
-  await expect(page.locator('[data-request-alert="miyagase-stop"]')).toBeDisabled();
+  await expect(page.locator(".empty-posts")).toContainText("デモ投稿はありません");
 });
 
 test("写真・停車・Spot確認が揃ったときだけ30分チェックインでき、座標を保存しない", async ({ page }) => {
   await page.goto("/");
   await completeOnboarding(page);
   await page.locator("[data-open-share]").first().click();
-  await page.locator("#spot-select").selectOption("shonan-base");
+  await page.locator("#spot-select").selectOption("chigasaki");
   await expect(page.locator("#publish-button")).toBeDisabled();
 
   await page.locator("#detect-location-button").click();
@@ -104,13 +102,13 @@ test("写真・停車・Spot確認が揃ったときだけ30分チェックイ�
   await page.locator("#publish-button").click();
 
   await expect(page.locator("#toast-message")).toContainText("30分チェックインしました");
-  await expect(page.locator("#total-rider-count")).toHaveText("4");
+  await expect(page.locator("#total-rider-count")).toHaveText("6");
   const state = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), STORAGE_KEY);
-  expect(state.userPost.spotId).toBe("shonan-base");
+  expect(state.userPost.spotId).toBe("chigasaki");
   expect(state.userPost.expiresAt - state.userPost.createdAt).toBe(30 * 60 * 1000);
   expect(state.userPost.message).toBe("同じ車種の話がしたいです");
   await assertNoCoordinates(state);
-  expect(state.events.some((event) => event.name === "checkin_published")).toBe(true);
+  expect(state.events).toBeUndefined();
 });
 
 test("同Spotチェックイン後だけ人物が見え、Hi送信だけでは相互成立しない", async ({ page }) => {
@@ -150,9 +148,9 @@ test("届いたHiを返した場合だけ15分チャットを一度生成し、�
   await page.locator("#toast-action").click();
   await expect(page.locator("#chat-dialog")).toBeVisible();
   await expect(page.locator("#chat-name")).toHaveText("AYA");
-  await page.locator('[data-quick-reply="こんにちは、白いCBです"]').click();
+  await page.locator('[data-quick-reply="こんにちは、HONDA CB400SFに乗っています"]').click();
   await page.locator("#chat-form button[type=submit]").click();
-  await expect(page.locator("#chat-messages")).toContainText("こんにちは、白いCBです");
+  await expect(page.locator("#chat-messages")).toContainText("こんにちは、HONDA CB400SFに乗っています");
 
   page.once("dialog", (dialog) => dialog.accept());
   await page.locator("#end-chat-button").click();
@@ -161,7 +159,7 @@ test("届いたHiを返した場合だけ15分チャットを一度生成し、�
   state = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), STORAGE_KEY);
   expect(Object.keys(state.chats)).toHaveLength(0);
   expect(state.feedback.at(-1).result).toBe("safe");
-  expect(state.events.some((event) => event.name === "meetup_feedback_submitted")).toBe(true);
+  expect(state.events).toBeUndefined();
 });
 
 test("通報は理由を必須とし、ブロックとは独立して記録する", async ({ page }) => {
@@ -191,26 +189,15 @@ test("通報は理由を必須とし、ブロックとは独立して記録す�
   expect(state.reports).toHaveLength(1);
 });
 
-test("Partner DemoはPR・利用条件・匿名集計を示し、現地チェックイン後だけ特典を解放する", async ({ page }) => {
+test("施設の出典と経路を明示し、架空の提携や特典がない", async ({ page }) => {
   await page.goto("/");
-  await completeOnboarding(page);
   await openShonan(page);
-  await expect(page.locator(".venue-details")).toContainText("PARTNER DEMO · PR");
-  await expect(page.locator(".venue-details")).toContainText("容量20台");
-  await expect(page.locator(".offer-lock")).toContainText("チェックインで解放");
-  await page.locator("#spot-dialog [data-close-dialog]").click();
-
-  await chooseScenario(page, "checked-in");
-  await openShonan(page);
-  await page.locator('[data-claim-offer="shonan-base"]').click();
-  await expect(page.locator('[data-claim-offer="shonan-base"]')).toHaveText("SL-DEMO-300");
-  await page.locator("#spot-dialog [data-close-dialog]").click();
-
-  await page.locator("[data-open-partner-dashboard]").click();
-  await expect(page.locator("#partner-dialog")).toBeVisible();
-  await expect(page.locator("#partner-dialog")).toContainText("個人を追跡しない");
-  await expect(page.locator("#partner-dialog")).toContainText("ユーザー名、写真、メッセージ、電話番号、正確な座標");
-  await expect(page.locator("#partner-dialog")).toContainText("Growth ¥24,800 / 月");
+  await expect(page.locator(".venue-details")).toContainText("40台");
+  await expect(page.locator(".venue-details")).toContainText("要確認");
+  await expect(page.locator(".venue-details")).toContainText("2026-12-21");
+  await expect(page.locator(".directions a")).toHaveAttribute("href", "https://www.google.com/maps/dir/?api=1&destination=35.320194,139.378169");
+  await expect(page.locator("body")).not.toContainText("クーポン");
+  await expect(page.locator("[data-claim-offer],#partner-dialog")).toHaveCount(0);
 });
 
 test("期限切れチェックインは画像・Hi・会話本文とともに復活しない", async ({ page }) => {
@@ -222,16 +209,16 @@ test("期限切れチェックインは画像・Hi・会話本文とともに復
       onboardingComplete: true,
       phoneVerifiedDemo: true,
       scenario: "checked-in",
-      prototypeLocationSpotId: "shonan-base",
+      prototypeLocationSpotId: "chigasaki",
       userPost: {
         id: "expired-post",
         userId: "user-taku",
-        spotId: "shonan-base",
+        spotId: "chigasaki",
         user: "TAKU",
         initial: "T",
         vehicle: "HONDA CB400SF",
         message: "expired",
-        topic: "test",
+        intent: "話しかけてOK",
         createdAt: expiredAt - 60_000,
         expiresAt: expiredAt,
         image: "data:image/jpeg;base64,expired",
@@ -247,7 +234,7 @@ test("期限切れチェックインは画像・Hi・会話本文とともに復
           postId: "post-aya",
           targetUserId: "user-aya",
           name: "AYA",
-          spotId: "shonan-base",
+          spotId: "chigasaki",
           expiresAt: expiredAt,
           messages: [{ from: "them", text: "expired body", at: "12:00" }]
         }

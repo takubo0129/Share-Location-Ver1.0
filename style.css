@@ -51,7 +51,7 @@ h3 { font-size: 17px; }
 .topbar { background: #fff; border-bottom: 1px solid var(--line); }
 .topbar__inner, .brand, .desktop-nav, .desktop-nav button, .topbar__actions, #prototype-menu-button,
 .tools, .picker, .section-heading, .section-heading h2, .spot-meta, .rider-count, .guide, .guide span span,
-.map-count, .map-button, .partner-teaser, footer, footer button { display: flex; align-items: center; }
+.map-button, footer, footer button { display: flex; align-items: center; }
 .topbar__inner { justify-content: space-between; height: 78px; position: relative; }
 .brand { gap: 7px; font: italic 900 25px/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: -1.25px; color: #181b1f; -webkit-text-stroke: .6px; }
 .brand img { margin-left: -3px; }
@@ -81,7 +81,7 @@ h3 { font-size: 17px; }
 .outline-button:hover:not(:disabled), .secondary-button:hover, #prototype-menu-button:hover, .picker:hover { background: #f2f4f6; }
 .danger-button { background: #b92f29; color: #fff; }
 .icon-button { width: 40px; min-height: 40px; padding: 0; background: white; }
-.section-kicker, .partner-teaser small { color: var(--rust); font-size: 11px; letter-spacing: .12em; font-weight: 800; }
+.section-kicker { color: var(--rust); font-size: 11px; letter-spacing: .12em; font-weight: 800; }
 .tools { gap: 21px; padding: 34px 0 26px; }
 .picker { border-radius: 30px; gap: 6px; font-weight: 650; font-size: 14px; position: relative; }
 .picker select { opacity: 0; position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -97,39 +97,7 @@ h3 { font-size: 17px; }
   background: #bee2dd; border-radius: 22px; box-shadow: var(--shadow);
 }
 .map::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid #22372310; pointer-events: none; }
-#map-surface, #map-plane, .cartography, .map-text { position: absolute; inset: 0; user-select: none; -webkit-user-select: none; }
-#map-surface { overflow: clip; }
-#map-surface.pannable { cursor: grab; touch-action: none; }
-#map-surface.pannable:active { cursor: grabbing; }
-.cartography { width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
-.map-text span { position: absolute; translate: -50% -50%; font-weight: 700; }
-.city { color: #596063; text-shadow: 0 0 2px white, 0 0 4px white, 0 0 5px white; font-size: 14px; letter-spacing: .08em; }
-.atsugi { left: 55%; top: 39%; }
-.yokohama { left: 87%; top: 28%; }
-.odawara { left: 32%; top: 58%; }
-.kamakura { left: 85%; top: 49%; }
-.hiratsuka { left: 46%; top: 56%; }
-.sagami { left: 69%; top: 10%; }
-.bay { left: 61%; top: 87%; letter-spacing: .35em; color: #2d7089; font-size: 16px; }
-.road { font: 700 9px/1.4 Arial; min-width: 17px; text-align: center; padding: 0 3px; border-radius: 4px 4px 8px 8px; background: #36638c; border: 1px solid white; color: white; }
-.route1 { left: 21%; top: 53%; }
-.route134 { left: 42%; top: 65%; }
-.route246 { left: 71%; top: 22%; }
-#my-dot { width: 18px; height: 18px; background: #2584fc; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 12px #2584fc38, 0 1px 6px #465f7d77; position: absolute; translate: -50% -50%; }
-.map-marker { position: absolute; display: grid; justify-items: center; gap: 9px; translate: -50% -63%; filter: drop-shadow(0 3px 3px #20313845); }
-.marker-pin {
-  display: grid; place-items: center; background: var(--deep); color: white; border: 3px solid white;
-  width: 49px; height: 49px; border-radius: 50% 50% 50% 7px; transform: rotate(-45deg); transition: translate .18s;
-}
-.marker-pin .icon { transform: rotate(45deg); width: 26px; height: 26px; }
-.is-hot .marker-pin { background: var(--orange); width: 63px; height: 63px; border-width: 4px; }
-.is-hot .marker-pin .icon { width: 38px; height: 38px; }
-.marker-label { display: block; white-space: nowrap; background: white; color: #1f252a; padding: 5px 12px; border-radius: 9px; font-size: 13px; line-height: 1.45; font-weight: 750; letter-spacing: -.025em; }
-.is-hot .marker-label { background: var(--deep); color: white; font-size: 14px; padding: 7px 14px; }
-.map-marker:hover .marker-pin, .map-marker.highlight .marker-pin, .map-marker:focus-visible .marker-pin { translate: 0 -6px; }
-.map-count, .map-button, .zoom-controls > div { background: white; box-shadow: var(--float); }
-.map-count { position: absolute; top: 19px; left: 19px; border-radius: 32px; gap: 11px; padding: 8px 16px; font-size: 13px; font-weight: 650; }
-.map-count strong { font-size: 16px; }
+.map-button, .zoom-controls > div { background: white; box-shadow: var(--float); }
 .live-dot { display: inline-block; width: 9px; height: 9px; background: #1cba78; border-radius: 50%; box-shadow: 0 0 0 4px #1cba7824; flex: none; }
 .map-button { width: 42px; height: 42px; justify-content: center; border-radius: 12px; }
 .map-button:hover:not(:disabled) { background: #f4f6f7; }
@@ -150,9 +118,8 @@ dialog.expanded-map { width: min(95vw, 123dvh); max-width: 100%; padding: 0; ove
 .section-heading h2 { gap: 10px; font-size: 20px; }
 #spots-count { display: grid; place-items: center; background: #e5e8eb; min-width: 25px; height: 25px; border-radius: 16px; font-size: 14px; color: #535961; }
 .sort { color: #484f58; font-size: 13px; min-height: 34px; }
-.spot-card, .partner-teaser, .content-panel, .profile-hero { background: white; box-shadow: var(--shadow); border-radius: var(--radius); border: 1px solid var(--line); }
+.spot-card, .content-panel, .profile-hero { background: white; box-shadow: var(--shadow); border-radius: var(--radius); border: 1px solid var(--line); }
 .spot-card { display: flex; gap: clamp(12px, 1.3vw, 20px); align-items: center; padding: 13px 17px 13px 13px; text-align: left; }
-.spot-card img { width: clamp(98px, 8.5vw, 124px); height: clamp(96px, 7.6vw, 112px); border-radius: 12px; }
 .spot-card:hover, .spot-card.highlight { border-color: var(--orange); box-shadow: 0 5px 12px #4423130a; transform: translateY(-2px); }
 .spot-summary { display: grid; justify-items: start; gap: 6px; }
 .spot-name { font-size: clamp(16px, 1.3vw, 19px); letter-spacing: -.045em; }
@@ -170,11 +137,8 @@ dialog.expanded-map { width: min(95vw, 123dvh); max-width: 100%; padding: 0; ove
 .guide .icon { width: 17px; }
 .guide img { position: absolute; right: 4%; width: 35%; height: auto; top: 1px; mix-blend-mode: multiply; transition: transform .22s; }
 .guide:hover img { transform: rotate(-4deg) translateY(-4px); }
-.partner-teaser { padding: 19px 24px 19px 19px; gap: 22px; margin-top: 36px; }
-.partner-teaser img { border-radius: 12px; }
-.partner-teaser h2 { font-size: 18px; margin: 5px 0; }
-.partner-teaser p, footer { color: var(--muted); font-size: 13px; }
-.partner-teaser button, footer button { margin-left: auto; }
+footer { color: var(--muted); font-size: 13px; }
+footer button { margin-left: auto; }
 footer { padding: 24px 0 30px; gap: 14px; }
 footer button { gap: 6px; min-height: 38px; }
 footer .icon { width: 16px; }
@@ -189,9 +153,6 @@ footer .icon { width: 16px; }
   .spot-name { font-size: 15px; }
   .spot-summary { gap: 4px; }
   .guide { padding: 16px; }
-  .city { font-size: 12px; }
-  .odawara, .route134 { display: none; }
-  .marker-label, .is-hot .marker-label { font-size: 12px; }
 }
 @media (max-width: 900px) {
   .discover-grid { grid-template-columns: 1fr; }
@@ -203,7 +164,6 @@ footer .icon { width: 16px; }
   .guide img { width: 150px; }
   .desktop-nav { left: 54%; gap: 3px; }
   .desktop-nav button { gap: 4px; }
-  .partner-teaser img { display: none; }
 }
 @media (max-width: 740px) {
   body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
@@ -231,17 +191,6 @@ footer .icon { width: 16px; }
   .area { font-size: 13px; height: 34px; gap: 4px; padding-inline: 10px; }
   .discover-grid { gap: 18px; }
   .map { border-radius: 17px; height: clamp(280px, 81vw, 414px); }
-  .city { font-size: 10px; }
-  .road, .kamakura, .hiratsuka { display: none; }
-  .bay { font-size: 12px; left: 55%; }
-  .marker-pin { width: 36px; height: 36px; border-width: 2.5px; border-bottom-left-radius: 5px; }
-  .marker-pin .icon { width: 19px; height: 19px; }
-  .is-hot .marker-pin { width: 45px; height: 45px; border-width: 3px; }
-  .is-hot .marker-pin .icon { width: 29px; height: 29px; }
-  .map-marker { gap: 6px; }
-  .marker-label, .is-hot .marker-label { font-size: 10.5px; padding: 4px 7px; border-radius: 7px; }
-  .map-count { top: 11px; left: 11px; gap: 8px; font-size: 10px; padding: 5px 10px; }
-  .map-count strong { font-size: 12px; }
   .live-dot { width: 7px; height: 7px; box-shadow: 0 0 0 3px #1cba7824; }
   .map-button { border-radius: 9px; width: 34px; height: 34px; }
   .map-button .icon { width: 19px; height: 19px; }
@@ -249,12 +198,10 @@ footer .icon { width: 16px; }
   .zoom-controls { gap: 7px; bottom: 11px; right: 11px; }
   .map-note { bottom: 9px; left: 9px; font-size: 9px; }
   .expanded-map .map { height: 90dvh; }
-  .expanded-map .cartography { object-fit: cover; }
   .section-heading h2 { font-size: 18px; gap: 8px; }
   #spots-count { font-size: 13px; height: 22px; min-width: 22px; }
   .nearby, #spot-list { gap: 11px; }
   .spot-card { gap: 13px; padding: 10px 13px 10px 10px; border-radius: 16px; }
-  .spot-card img { width: 27%; height: 88px; }
   .spot-summary { gap: 3px; }
   .spot-meta { font-size: 12px; }
   .spot-name { font-size: 16px; }
@@ -263,11 +210,9 @@ footer .icon { width: 16px; }
   .guide img { width: min(38%,148px); right: 2%; }
   .guide strong { font-size: 16px; }
   .guide span span { font-size: 12px; }
-  .partner-teaser, footer { display: grid; justify-items: start; gap: 10px; }
-  .partner-teaser { margin-top: 18px; padding: 18px; }
-  .partner-teaser button, footer button { margin: 0; }
+  footer { display: grid; justify-items: start; gap: 10px; }
+  footer button { margin: 0; }
   footer { padding-block: 18px 6px; }
-  .partner-teaser h2 { font-size: 16px; }
 }
 @media (max-width: 380px) {
   .wrap { width: calc(100% - 24px); }
@@ -276,12 +221,8 @@ footer .icon { width: 16px; }
   .spot-card { gap: 8px; padding-right: 8px; }
   .spot-card > .icon { width: 15px; }
   .spot-name { font-size: 14px; }
-  .spot-card img { height: 80px; }
   .spot-summary { gap: 2px; }
   .picker { font-size: 12px; }
-  .marker-label, .is-hot .marker-label { font-size: 10px; }
-  .map-marker[data-spot-id="miyagase-stop"] { margin-top: 9px; }
-  .map-marker[data-spot-id="shonan-base"] { margin-left: -7px; }
   .mobile-nav button { font-size: 10px; }
   .guide img { width: 33%; top: 15%; }
   .guide span span { gap: 3px; }

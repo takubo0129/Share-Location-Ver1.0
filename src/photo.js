@@ -1,7 +1,6 @@
-export async function resizeImage(file) {
+export async function resizeImage(file, maxSide = 1100) {
   const bitmap = typeof createImageBitmap === "function" ? await createImageBitmap(file) : await loadImageElement(file);
   try {
-    const maxSide = 1100;
     const sourceWidth = bitmap.width || bitmap.naturalWidth;
     const sourceHeight = bitmap.height || bitmap.naturalHeight;
     const scale = Math.min(1, maxSide / Math.max(sourceWidth, sourceHeight));
