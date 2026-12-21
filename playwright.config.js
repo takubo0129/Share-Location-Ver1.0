@@ -2,18 +2,23 @@ const { defineConfig } = require("@playwright/test");
 
 module.exports = defineConfig({
   testDir: "./tests",
-  timeout: 15_000,
+  timeout: 30_000,
   fullyParallel: false,
-  workers: 1,
+  workers: 2,
+  projects: [
+    { name: "chromium", use: { browserName: "chromium" } },
+    { name: "webkit", use: { browserName: "webkit" } },
+  ],
   reporter: "line",
   use: {
     baseURL: "http://127.0.0.1:4173",
-    browserName: "chromium",
+    reducedMotion: "reduce",
     screenshot: "only-on-failure",
     trace: "retain-on-failure"
   },
   webServer: {
-    command: "php -S 127.0.0.1:4173 router.php",
+    command: "npm run serve",
+    stderr: "ignore",
     url: "http://127.0.0.1:4173/",
     reuseExistingServer: true,
     timeout: 10_000

@@ -20,6 +20,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function completeOnboarding(page) {
+  await page.locator("#prototype-menu-button").click();
+  await page.locator('[data-scenario="first-use"]').click();
   await expect(page.locator("#onboarding-dialog")).toBeVisible();
   await page.locator("#age-confirm").check();
   await page.locator("#rules-confirm").check();
@@ -44,6 +46,11 @@ async function assertNoCoordinates(value) {
 
 test("初回同意を終えるまで開始できず、オンボーディング中は位置を要求しない", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator("#map")).toBeVisible();
+  await expect(page.locator("#onboarding-dialog")).toBeHidden();
+  await page.locator("#toolbar-checkin").click();
+  await expect(page.locator("#onboarding-dialog")).toBeVisible();
+  await expect(page.locator("#share-dialog")).toBeHidden();
   await expect(page.locator("#onboarding-button")).toBeDisabled();
   await page.locator("#age-confirm").check();
   await expect(page.locator("#onboarding-button")).toBeDisabled();
@@ -53,6 +60,7 @@ test("初回同意を終えるまで開始できず、オンボーディング�
   await page.locator("#onboarding-button").click();
 
   const state = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)), STORAGE_KEY);
+  await expect(page.locator("#share-dialog")).toBeVisible();
   expect(state.onboardingComplete).toBe(true);
   expect(state.phoneVerifiedDemo).toBe(true);
   expect(state.prototypeLocationSpotId).toBe("shonan-base");
