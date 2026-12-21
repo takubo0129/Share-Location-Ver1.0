@@ -1,140 +1,519 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Share Location</title>
-  <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Kalam&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11231c">
+  <meta name="description" content="同じSpotにチェックインしたライダー同士が、相互Hiから短時間だけ話せるプロトタイプ。">
+  <title>Share Location Prototype — 同じSpotなら、Hiから話せる</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- オープニングロゴ -->
-<div id="splash-screen">
-    <img src="Share Location.png" alt="Share Location Logo" />
-  </div>
-  
-  <header>
-    <h1>📷Share Location🛞</h1>
-  </header>
+  <a class="skip-link" href="#main-content">メインコンテンツへ</a>
 
-  <main>
-    <section id="how-it-works">
-        <h2>📌 Share Locationとは</h2>
-        <p>「今この場所にいるよ！」を写真と一緒にシェアすることで、ツーリングや旅先での偶然の出会いや記録を残せます。</p>
-      
-        <h2>機能は超単純！！</h2>
-        <div class="flow-chart">
-          <div class="step">
-            <img src="step1.png" alt="写真を撮る" />
-            <p>📷 写真を撮る</p>
-          </div>
-          <div class="step">
-            <img src="map.png" alt="現在地を取得" />
-            <p>📍 現在地を取得</p>
-          </div>
-          <div class="step">
-            <img src="step2.png" alt="投稿する" />
-            <p>📝 投稿する</p>
-          </div>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-compass" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"></circle>
+      <path d="m14.8 9.2-1.7 3.9-3.9 1.7 1.7-3.9 3.9-1.7Z"></path>
+    </symbol>
+    <symbol id="icon-wave" viewBox="0 0 24 24">
+      <path d="M7.4 11.3 5.8 8.2a1.2 1.2 0 0 1 2.1-1.1l2 3.6-1.5-5a1.25 1.25 0 0 1 2.4-.7l1.5 5.1-.7-5.4a1.2 1.2 0 0 1 2.4-.3l.8 5.5.2-4a1.15 1.15 0 0 1 2.3.1l-.2 6.8 1.3-1.4a1.3 1.3 0 0 1 2 1.7l-3.5 4.2a6.5 6.5 0 0 1-10.8-1.5l-1.6-3.2a1.2 1.2 0 0 1 2.1-1.1l.8 1.5"></path>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"></path>
+    </symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24">
+      <path d="M5.2 17.8 4 21l3.5-1.3c1.3.8 2.8 1.3 4.5 1.3 4.7 0 8.5-3.6 8.5-8s-3.8-8-8.5-8-8.5 3.6-8.5 8c0 1.8.6 3.4 1.7 4.8Z"></path>
+      <path d="M8.5 13h.01M12 13h.01M15.5 13h.01"></path>
+    </symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="3.5"></circle>
+      <path d="M5.5 20c.7-3.6 3-5.5 6.5-5.5s5.8 1.9 6.5 5.5"></path>
+    </symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24">
+      <path d="M4.5 8.5h3l1.3-2h6.4l1.3 2h3v10h-15v-10Z"></path>
+      <circle cx="12" cy="13.5" r="3.2"></circle>
+    </symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24">
+      <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"></path>
+      <circle cx="12" cy="10" r="2.3"></circle>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5"></circle>
+      <path d="M12 7.5V12l3 2"></path>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 3.5 19 6v5.5c0 4.5-2.8 7.5-7 9-4.2-1.5-7-4.5-7-9V6l7-2.5Z"></path>
+      <path d="m9.2 12 1.8 1.8 3.8-4"></path>
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="m9 5 7 7-7 7"></path>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"></path>
+    </symbol>
+    <symbol id="icon-send" viewBox="0 0 24 24">
+      <path d="m4 5 17 7-17 7 3-7-3-7Z"></path>
+      <path d="M7 12h14"></path>
+    </symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar__inner">
+        <button class="brand" type="button" data-view-target="discover" aria-label="Share Location ホームへ">
+          <span class="brand__mark" aria-hidden="true">
+            <span class="brand__lens"></span>
+          </span>
+          <span class="brand__wordmark">SHARE<span>LOCATION</span></span>
+        </button>
+
+        <nav class="desktop-nav" aria-label="メインメニュー">
+          <button class="nav-link is-active" type="button" data-view-target="discover">
+            <svg class="icon"><use href="#icon-compass"></use></svg>スポット
+          </button>
+          <button class="nav-link" type="button" data-view-target="activity">
+            <svg class="icon"><use href="#icon-wave"></use></svg>Hi
+            <span class="nav-badge" data-hi-badge>2</span>
+          </button>
+          <button class="nav-link" type="button" data-view-target="messages">
+            <svg class="icon"><use href="#icon-message"></use></svg>メッセージ
+          </button>
+        </nav>
+
+        <div class="topbar__actions">
+          <button class="prototype-menu-button" type="button" id="prototype-menu-button" aria-label="プロトタイプのシナリオを切り替える">
+            <span>DEMO</span>シナリオ
+          </button>
+          <button class="area-pill" type="button" id="area-button" aria-label="対象エリア 神奈川県">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span><small>AREA 01</small>神奈川</span>
+          </button>
+          <button class="avatar avatar--me" type="button" data-view-target="profile" aria-label="プロフィールを開く">T</button>
         </div>
-      
-        <p class="note">※位置は自動で住所に変換され、誰でも見られる掲示板に表示されます。</p>
-      </section>
-
-      <section id="app-guide">
-        <h2>🧭 Share Locationの使い方</h2>
-        <div class="step-flow">
-         
-          <div class="step">
-            <img src="step1.png" alt="自撮り" />
-            <p>景色とバイクを自撮り📸</p>
-          </div>
-          <div class="step">
-            <img src="step2.png" alt="投稿" />
-            <p>「投稿」ボタンをタップ！</p>
-          </div>
-          <div class="step">
-            <img src="step3.png" alt="女友達が気づく" />
-            <p>友達が投稿を見つける👀</p>
-          </div>
-          <div class="step">
-            <img src="step4.png" alt="合流する" />
-            <p>投稿場所で合流！</p>
-          </div>
-        </div>
-      </section>
-      
-      
-    <!-- 現在地取得 -->
-    <section id="location-section" class="card">
-      <h2>現在地を取得</h2>
-      <button id="get-location-btn">📍現在地を取得する</button>
-      <p id="location-result">※位置情報はここに表示されます</p>
-    </section>
-
-    <!-- 投稿フォーム -->
-    <section id="post-form-section" class="card">
-      <h2>新しい投稿</h2>
-      <form id="post-form">
-        <div class="form-group">
-          <label for="photo">📷 写真（必須）</label>
-          <input
-            type="file"
-            id="photo"
-            accept="image/*"
-            capture="environment"
-            required
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="comment">💬 コメント</label>
-          <textarea id="comment" rows="3" placeholder="自由にどうぞ"></textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="until-time">⏰ 何時まで？</label>
-          <input type="time" id="until-time" required />
-        </div>
-
-        <div class="form-group">
-          <button type="submit" id="submit-btn" disabled>🚀 投稿する</button>
-        </div>
-      </form>
-    </section>
-
-    <!-- 投稿一覧 -->
-    <section id="post-list-section" class="card">
-      <h2>投稿一覧</h2>
-      <div id="post-list">
-        <p>※ここに投稿が表示されます</p>
       </div>
-    </section>
-  </main>
+    </header>
 
-  <footer>
-    <p>&copy; 2025 Share Location</p>
-  </footer>
+    <div class="prototype-banner" role="note">
+      <strong>INTERACTIVE PROTOTYPE</strong>
+      <span>表示人数・人物・店舗・特典はすべて検証用デモデータです。実際の位置共有・SMS送信・通報送信・決済は行いません。</span>
+    </div>
 
+    <main id="main-content">
+      <section class="view is-active" id="view-discover" data-view="discover" aria-labelledby="discover-title">
+        <div class="page-intro">
+          <div>
+            <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>KANAGAWA / PROTOTYPE</p>
+            <h1 id="discover-title">同じSpotなら、<br><span class="headline-line"><em>Hiから話せる。</em></span></h1>
+          </div>
+          <p class="page-intro__copy">停車してチェックインしたライダー同士だけ。座標や移動履歴は相手に表示しません。</p>
+        </div>
+
+        <section class="live-window-card" aria-labelledby="live-window-title">
+          <div class="live-window-card__time"><small>NEXT LIVE WINDOW</small><strong>土曜 10:00–12:00</strong></div>
+          <div class="live-window-card__body">
+            <span class="live-window-card__status"><span class="live-dot"></span>開催中デモ</span>
+            <h2 id="live-window-title">湘南ライダーベース</h2>
+            <p>同じ時間に集まることで、Spotの「誰もいない」を減らす検証です。</p>
+          </div>
+          <button class="secondary-button" type="button" data-spot-id="shonan-base">Spotを見る</button>
+        </section>
+
+        <div class="discover-grid">
+          <section class="radar-card" aria-labelledby="radar-title">
+            <div class="radar-card__top">
+              <div>
+                <p class="section-kicker">RIDER RADAR</p>
+                <h2 id="radar-title">デモSpotの活動</h2>
+              </div>
+              <div class="live-count"><strong id="total-rider-count">3</strong><span>CHECKED<br>IN</span></div>
+            </div>
+
+            <div class="spot-map" aria-label="神奈川県内のライブスポット">
+              <svg class="contour-lines" viewBox="0 0 700 330" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M-20 245C80 170 135 290 245 208s187-21 272-82 146-21 205-88"></path>
+                <path d="M-15 278c98-73 176 32 269-34s183-33 272-93S664 125 728 70"></path>
+                <path d="M-35 210c100-79 155 28 246-36s188-43 273-102S650 61 722 13"></path>
+                <path d="M78 342c41-106 146-59 221-129s141-79 228-108 111-74 144-130"></path>
+              </svg>
+              <div class="map-coast" aria-hidden="true"></div>
+
+              <button class="map-marker is-hot" type="button" data-spot-id="shonan-base" style="--x: 30%; --y: 72%;">
+                <span class="marker-pulse"></span><span class="marker-core">3</span><span class="marker-label">湘南BASE</span>
+              </button>
+              <button class="map-marker" type="button" data-spot-id="hakone-terrace" style="--x: 17%; --y: 32%;">
+                <span class="marker-pulse"></span><span class="marker-core">0</span><span class="marker-label">箱根テラス</span>
+              </button>
+              <button class="map-marker" type="button" data-spot-id="miyagase-stop" style="--x: 48%; --y: 18%;">
+                <span class="marker-pulse"></span><span class="marker-core">0</span><span class="marker-label">宮ヶ瀬STOP</span>
+              </button>
+
+              <div class="map-status"><span class="live-dot"></span>DEMO DATA</div>
+              <p class="map-caption"><svg class="icon"><use href="#icon-shield"></use></svg>正確な現在地は表示されません</p>
+            </div>
+          </section>
+
+          <aside class="now-card" aria-label="Share Location の使い方">
+            <p class="section-kicker">HOW IT WORKS</p>
+            <h2>声をかける前の、<br>小さな合図。</h2>
+            <ol class="mini-steps">
+              <li><span>01</span><div><strong>30分チェックイン</strong><small>Spot名だけを公開</small></div></li>
+              <li><span>02</span><div><strong>同じSpotの人へHi</strong><small>一方通行ではDM不可</small></div></li>
+              <li><span>03</span><div><strong>双方のHiで会話</strong><small>最大15分で終了</small></div></li>
+            </ol>
+            <button class="primary-button primary-button--wide" type="button" data-open-share>
+              <svg class="icon"><use href="#icon-camera"></use></svg>
+              Spotにチェックイン
+            </button>
+            <p class="parked-note">停車してから利用してください</p>
+          </aside>
+        </div>
+
+        <section class="nearby-section" id="nearby-spots" aria-labelledby="nearby-title">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">NEARBY SPOTS</p>
+              <h2 id="nearby-title">近くで集まっている場所</h2>
+            </div>
+            <div class="filter-tabs" role="group" aria-label="スポットの並び順">
+              <button class="is-active" type="button" data-spot-sort="distance">近い順</button>
+              <button type="button" data-spot-sort="live">盛り上がり順</button>
+            </div>
+          </div>
+          <div class="spot-list" id="spot-list"></div>
+        </section>
+
+        <section class="official-card" aria-label="パートナー掲載モデルのデモ">
+          <div class="official-card__visual">
+            <span class="official-badge">PARTNER DEMO · PR</span>
+            <span class="official-card__riders"><span class="live-dot"></span>3 checked in</span>
+          </div>
+          <div class="official-card__body">
+            <p class="section-kicker">REVENUE HYPOTHESIS</p>
+            <h2>湘南ライダーベース</h2>
+            <p>営業時間・駐輪ルール・匿名来店計測を提供する、提携店舗モデルのデモです。</p>
+            <div class="offer-row">
+              <span><small>現地チェックイン後に表示</small>アイスコーヒー ¥300（デモ）</span>
+              <div class="offer-row__actions">
+                <button type="button" data-open-partner-dashboard aria-label="店舗向け集計デモを見る">店舗集計</button>
+                <button type="button" data-spot-id="shonan-base" aria-label="湘南ライダーベースを見る"><svg class="icon"><use href="#icon-chevron"></use></svg></button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" id="view-activity" data-view="activity" aria-labelledby="activity-title" hidden>
+        <div class="subpage-heading">
+          <p class="section-kicker">SAY HI</p>
+          <h1 id="activity-title">声をかける前の、<br>小さな合図。</h1>
+          <p>お互いに「👋」を返したときだけ、チャットが開きます。</p>
+        </div>
+
+        <div class="activity-layout">
+          <section class="content-panel">
+            <div class="panel-heading">
+              <div><h2>届いたHi</h2><span class="count-chip" id="incoming-count">0</span></div>
+              <small>現在のSpotだけ</small>
+            </div>
+            <div class="people-list" id="incoming-hi-list"></div>
+          </section>
+
+          <section class="content-panel">
+            <div class="panel-heading">
+              <div><h2>送ったHi</h2><span class="count-chip count-chip--muted" id="sent-hi-count">0</span></div>
+              <small>相手の返事待ち</small>
+            </div>
+            <div class="people-list" id="sent-hi-list"></div>
+          </section>
+
+          <aside class="safety-panel">
+            <svg class="icon"><use href="#icon-shield"></use></svg>
+            <div><strong>会わない選択も、いつでも。</strong><p>Hiはスルーしても相手に通知されません。困ったときはブロック・通報できます。</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-messages" data-view="messages" aria-labelledby="messages-title" hidden>
+        <div class="subpage-heading subpage-heading--compact">
+          <p class="section-kicker">TEMPORARY CHAT</p>
+          <h1 id="messages-title">メッセージ</h1>
+          <p>Hiが成立した相手との会話は、期限が来ると自動で消えます。</p>
+        </div>
+
+        <div class="message-layout">
+          <section class="content-panel message-panel">
+            <div class="panel-heading"><div><h2>いま話せる人</h2><span class="count-chip" id="active-chat-count">1</span></div></div>
+            <div id="conversation-list">
+              <button class="conversation-row" type="button" data-open-chat="yuma">
+                <span class="avatar avatar--green">Y</span>
+                <span class="conversation-row__body">
+                  <span class="conversation-row__heading"><strong>YUMA</strong><time>たった今</time></span>
+                  <p>白いCBの近くにいます！</p>
+                  <span><svg class="icon"><use href="#icon-clock"></use></svg>残り 12分</span>
+                </span>
+                <span class="unread-dot" aria-label="未読メッセージあり"></span>
+              </button>
+            </div>
+            <div class="empty-chat" id="new-chat-placeholder" hidden></div>
+          </section>
+
+          <aside class="chat-rule-card">
+            <span class="chat-rule-card__number">15</span>
+            <div><strong>MINUTES ONLY</strong><p>会うために必要な会話だけ。履歴は残らず、フォロー関係も生まれません。</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="view-profile" data-view="profile" aria-labelledby="profile-title" hidden>
+        <div class="profile-hero">
+          <div class="avatar avatar--me avatar--large">T</div>
+          <div><p class="section-kicker">MY GARAGE</p><h1 id="profile-title">TAKU</h1><p>HONDA CB400SF · 湘南</p></div>
+          <button class="secondary-button" type="button" id="edit-profile-button">編集</button>
+        </div>
+
+        <div class="profile-grid">
+          <section class="content-panel trust-panel">
+            <div class="panel-heading"><div><h2>利用資格（デモ）</h2></div><span class="status-chip">確認済み</span></div>
+            <div class="trust-row"><span>電話番号</span><strong>OTP認証デモ</strong></div>
+            <div class="trust-row"><span>年齢</span><strong>18歳以上を申告</strong></div>
+            <p>実際のSMS送信・公的年齢確認は行っていません。本番版では認証基盤へ置き換えます。</p>
+          </section>
+
+          <section class="content-panel settings-panel">
+            <div class="panel-heading"><div><h2>プライバシーと安全</h2></div></div>
+            <div class="setting-row"><span class="setting-icon"><svg class="icon"><use href="#icon-pin"></use></svg></span><div><strong>Spot単位で位置を共有</strong><small>正確な座標・住所は公開しません</small></div><span class="status-chip">ON</span></div>
+            <div class="setting-row"><span class="setting-icon"><svg class="icon"><use href="#icon-clock"></use></svg></span><div><strong>投稿を自動削除</strong><small>チェックイン終了後に写真も削除</small></div><span class="status-chip">ON</span></div>
+            <div class="setting-row"><span class="setting-icon"><svg class="icon"><use href="#icon-message"></use></svg></span><div><strong>相互Hiの人だけDM</strong><small>知らない人から直接届きません</small></div><span class="status-chip">ON</span></div>
+            <div class="setting-row"><span class="setting-icon"><svg class="icon"><use href="#icon-shield"></use></svg></span><div><strong>ブロック済みユーザー</strong><small>この端末のプロトタイプ状態</small></div><span class="status-chip" id="blocked-user-count">0</span></div>
+          </section>
+
+          <section class="content-panel guide-panel">
+            <div><p class="section-kicker">RIDE SAFE</p><h2>停車して、周りを確認してから。</h2><p>走行中の撮影・投稿はできません。初対面の相手とは人目のある場所で会いましょう。</p></div>
+            <button class="text-button" type="button" id="safety-guide-button">安全ガイドを見る <svg class="icon"><use href="#icon-chevron"></use></svg></button>
+          </section>
+
+          <section class="content-panel policy-panel">
+            <div class="panel-heading"><div><h2>ルールとデータ</h2></div></div>
+            <button class="policy-link" type="button" data-policy="community">コミュニティガイドライン <svg class="icon"><use href="#icon-chevron"></use></svg></button>
+            <button class="policy-link" type="button" data-policy="privacy">プライバシーと保存期間 <svg class="icon"><use href="#icon-chevron"></use></svg></button>
+            <button class="policy-link" type="button" data-policy="support">通報・サポート <svg class="icon"><use href="#icon-chevron"></use></svg></button>
+          </section>
+
+          <button class="reset-button" type="button" id="reset-demo-button">シナリオとローカルデータをリセット</button>
+          <button class="delete-account-button" type="button" id="delete-account-button">アカウントとローカルデータを削除</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="mobile-nav" aria-label="メインメニュー">
+      <button class="mobile-nav__item is-active" type="button" data-view-target="discover">
+        <svg class="icon"><use href="#icon-compass"></use></svg><span>スポット</span>
+      </button>
+      <button class="mobile-nav__item" type="button" data-view-target="activity">
+        <span class="mobile-icon-wrap"><svg class="icon"><use href="#icon-wave"></use></svg><span class="nav-badge" data-hi-badge>2</span></span><span>Hi</span>
+      </button>
+      <button class="share-fab" type="button" data-open-share aria-label="現在地をシェア">
+        <svg class="icon"><use href="#icon-plus"></use></svg><span>SHARE</span>
+      </button>
+      <button class="mobile-nav__item" type="button" data-view-target="messages">
+        <svg class="icon"><use href="#icon-message"></use></svg><span>トーク</span>
+      </button>
+      <button class="mobile-nav__item" type="button" data-view-target="profile">
+        <svg class="icon"><use href="#icon-user"></use></svg><span>マイページ</span>
+      </button>
+    </nav>
+  </div>
+
+  <dialog class="sheet-dialog spot-dialog" id="spot-dialog" aria-labelledby="spot-dialog-title">
+    <div class="dialog-drag" aria-hidden="true"></div>
+    <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="閉じる"><svg class="icon"><use href="#icon-close"></use></svg></button>
+    <div id="spot-dialog-content"></div>
+  </dialog>
+
+  <dialog class="sheet-dialog share-dialog" id="share-dialog" aria-labelledby="share-dialog-title">
+    <div class="dialog-drag" aria-hidden="true"></div>
+    <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="閉じる"><svg class="icon"><use href="#icon-close"></use></svg></button>
+    <form id="share-form">
+      <div class="dialog-heading">
+        <p class="section-kicker">CHECK IN / 30 MINUTES</p>
+        <h2 id="share-dialog-title">Spotにチェックイン</h2>
+        <p>同じSpotにチェックインした人へ、写真とSpot名だけを30分間表示します。</p>
+      </div>
+
+      <div class="share-grid">
+        <div class="camera-field">
+          <input type="file" id="photo" name="photo" accept="image/*" capture="environment" required>
+          <label for="photo" id="photo-label">
+            <img id="photo-preview" alt="撮影した写真のプレビュー" hidden>
+            <span class="camera-placeholder" id="camera-placeholder">
+              <span class="camera-icon"><svg class="icon"><use href="#icon-camera"></use></svg></span>
+              <strong>カメラを起動</strong>
+              <small>顔・ナンバー・周囲の人を写さないでください</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="share-fields">
+          <div class="form-field">
+            <div class="form-label-row"><label for="spot-select">現在のSpot</label><button type="button" id="detect-location-button"><svg class="icon"><use href="#icon-compass"></use></svg>近くを探す</button></div>
+            <select id="spot-select" name="spot" required>
+              <option value="">Spotを選択</option>
+              <option value="shonan-base">湘南ライダーベース（デモ）</option>
+              <option value="miyagase-stop">宮ヶ瀬ライドストップ（デモ）</option>
+              <option value="hakone-terrace">箱根ライダーテラス（デモ）</option>
+            </select>
+            <p class="field-help" id="location-help" role="status" aria-live="polite"><svg class="icon"><use href="#icon-shield"></use></svg>判定時だけ現在地を利用し、座標は保存しません</p>
+            <p class="prototype-location-note"><b>PROTOTYPE</b> 仮想現在地は上部の「DEMOシナリオ」から変更できます。</p>
+          </div>
+
+          <div class="form-field">
+            <div class="form-label-row"><label for="comment">話したいこと</label><span><b id="comment-count">0</b>/60</span></div>
+            <div class="topic-chips" aria-label="話したいことの候補">
+              <button type="button" data-topic="同じ車種の話がしたいです">同じ車種</button>
+              <button type="button" data-topic="おすすめルートを相談したいです">ルート相談</button>
+              <button type="button" data-topic="コーヒー休憩中です">休憩中</button>
+              <button type="button" data-topic="少し挨拶できます">少し挨拶</button>
+            </div>
+            <textarea id="comment" name="comment" rows="2" maxlength="60" placeholder="例：同じ車種の話がしたいです"></textarea>
+          </div>
+
+          <div class="fixed-duration-card"><svg class="icon"><use href="#icon-clock"></use></svg><span><strong>公開は30分で固定</strong><small>自分で早く終了できます。通常データは公開終了後に削除します。</small></span></div>
+
+          <label class="parked-check">
+            <input type="checkbox" id="parked-confirm" required>
+            <span class="custom-check" aria-hidden="true"></span>
+            <span><strong>安全な場所に停車しています</strong><small>走行中の撮影・操作は禁止です</small></span>
+          </label>
+
+          <button class="primary-button primary-button--wide" type="submit" id="publish-button" disabled>
+            <svg class="icon"><use href="#icon-pin"></use></svg>このSpotにチェックイン
+          </button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="chat-dialog" id="chat-dialog" aria-labelledby="chat-name">
+    <header class="chat-header">
+      <button class="icon-button" type="button" data-close-dialog aria-label="チャットを閉じる"><svg class="icon icon--back"><use href="#icon-chevron"></use></svg></button>
+      <div class="avatar avatar--green" id="chat-avatar">Y</div>
+      <div><strong id="chat-name">ライダー</strong><span><span class="live-dot"></span><b id="chat-spot">現在のSpot</b> · 残り <b id="chat-time">15分</b></span></div>
+      <div class="chat-header__actions"><button class="chat-end-button" type="button" id="end-chat-button">終了</button><button class="more-button" type="button" id="chat-safety-button" aria-label="安全メニュー">•••</button></div>
+    </header>
+    <div class="chat-notice"><svg class="icon"><use href="#icon-shield"></use></svg>人目のある場所で会い、電話番号・URL・住所は送らないでください</div>
+    <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+    <div class="quick-replies" aria-label="定型文">
+      <button type="button" data-quick-reply="こんにちは、白いCBです">こんにちは、白いCBです</button>
+      <button type="button" data-quick-reply="入口の案内板付近です">入口の案内板付近です</button>
+      <button type="button" data-quick-reply="今回は会わずに終了します">今回は終了します</button>
+    </div>
+    <form class="chat-form" id="chat-form">
+      <label class="sr-only" for="chat-input">メッセージ</label>
+      <input id="chat-input" type="text" maxlength="120" autocomplete="off" placeholder="メッセージを入力">
+      <button type="submit" aria-label="送信"><svg class="icon"><use href="#icon-send"></use></svg></button>
+    </form>
+  </dialog>
+
+  <dialog class="action-dialog" id="safety-action-dialog" aria-labelledby="safety-action-title">
+    <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="安全メニューを閉じる"><svg class="icon"><use href="#icon-close"></use></svg></button>
+    <div class="safety-action-icon"><svg class="icon"><use href="#icon-shield"></use></svg></div>
+    <p class="section-kicker">SAFETY ACTION</p>
+    <h2 id="safety-action-title">このユーザーについて</h2>
+    <p id="safety-action-copy">困った行動や不適切な投稿は、通報またはブロックできます。</p>
+    <div class="safety-action-buttons">
+      <button class="danger-button" type="button" id="report-user-button">理由を選んで通報</button>
+      <button class="outline-button" type="button" id="block-user-button">ブロックして非表示</button>
+    </div>
+    <small>通報とブロックは別の操作です。このプロトタイプでは実際の運営には送信されません。</small>
+  </dialog>
+
+  <dialog class="action-dialog report-dialog" id="report-dialog" aria-labelledby="report-dialog-title">
+    <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="通報画面を閉じる"><svg class="icon"><use href="#icon-close"></use></svg></button>
+    <p class="section-kicker">REPORT / PROTOTYPE</p>
+    <h2 id="report-dialog-title">通報理由を選択</h2>
+    <p id="report-target-copy">対象の投稿または会話を、理由と一緒に運営へ知らせます。</p>
+    <form id="report-form">
+      <fieldset class="report-reasons">
+        <legend>理由（必須）</legend>
+        <label><input type="radio" name="report-reason" value="harassment" required><span>嫌がらせ・脅迫</span></label>
+        <label><input type="radio" name="report-reason" value="romance"><span>性的／恋愛目的の勧誘</span></label>
+        <label><input type="radio" name="report-reason" value="dangerous"><span>危険運転・走行中利用</span></label>
+        <label><input type="radio" name="report-reason" value="fake"><span>現地にいない・なりすまし</span></label>
+        <label><input type="radio" name="report-reason" value="image"><span>不適切な画像</span></label>
+        <label><input type="radio" name="report-reason" value="spam"><span>宣伝・スパム</span></label>
+        <label><input type="radio" name="report-reason" value="other"><span>その他</span></label>
+      </fieldset>
+      <label class="report-detail-label" for="report-detail">補足（任意・100字）</label>
+      <textarea id="report-detail" maxlength="100" rows="3" placeholder="運営に伝えたい内容"></textarea>
+      <div class="emergency-note"><strong>今すぐ危険がある場合</strong><span>このアプリは緊急サービスではありません。110／119へ連絡してください。</span></div>
+      <button class="danger-button danger-button--wide" type="submit">通報を記録する（デモ）</button>
+    </form>
+  </dialog>
+
+  <dialog class="action-dialog feedback-dialog" id="feedback-dialog" aria-labelledby="feedback-dialog-title">
+    <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="フィードバックを閉じる"><svg class="icon"><use href="#icon-close"></use></svg></button>
+    <p class="section-kicker">PRIVATE FEEDBACK</p>
+    <h2 id="feedback-dialog-title">実際に挨拶できましたか？</h2>
+    <p>プロフィールには表示しません。安全な交流率の検証にだけ使うデモです。</p>
+    <div class="feedback-options">
+      <button type="button" data-meetup-result="safe">安全に挨拶できた</button>
+      <button type="button" data-meetup-result="not_met">今回は会わなかった</button>
+      <button class="is-concern" type="button" data-meetup-result="concern">不安なことがあった</button>
+    </div>
+  </dialog>
+
+  <dialog class="action-dialog scenario-dialog" id="scenario-dialog" aria-labelledby="scenario-dialog-title">
+    <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="シナリオメニューを閉じる"><svg class="icon"><use href="#icon-close"></use></svg></button>
+    <p class="section-kicker">PROTOTYPE CONTROLS</p>
+    <h2 id="scenario-dialog-title">検証シナリオ</h2>
+    <p>通常機能とは分離した、評価者向けの状態切替です。選択するとデモ状態を初期化します。</p>
+    <div class="scenario-options">
+      <button type="button" data-scenario="first-use"><strong>01 初回利用</strong><span>18歳以上・ルール同意から</span></button>
+      <button type="button" data-scenario="arrived"><strong>02 Spotに到着</strong><span>仮想現在地を湘南BASEに設定</span></button>
+      <button type="button" data-scenario="checked-in"><strong>03 チェックイン済み</strong><span>同じSpotの人物カードを解放</span></button>
+      <button type="button" data-scenario="incoming-hi"><strong>04 届いたHiあり</strong><span>相互Hiと15分チャットを検証</span></button>
+      <button type="button" data-scenario="empty-spot"><strong>05 0人Spot</strong><span>次回Live Windowと通知予約</span></button>
+      <button type="button" data-scenario="partner-dashboard"><strong>06 店舗管理画面</strong><span>匿名集計と料金仮説</span></button>
+    </div>
+  </dialog>
+
+  <dialog class="onboarding-dialog" id="onboarding-dialog" aria-labelledby="onboarding-title">
+    <div class="onboarding-brand"><span class="brand__mark" aria-hidden="true"><span class="brand__lens"></span></span><span>SHARE LOCATION</span><b>PROTOTYPE</b></div>
+    <p class="section-kicker">BEFORE YOUR FIRST RIDE</p>
+    <h2 id="onboarding-title">同じSpotなら、<br>Hiから話せる。</h2>
+    <div class="onboarding-points">
+      <article><span>01</span><div><strong>正確な位置は見せない</strong><p>判定に使うだけ。相手にはSpot名だけを30分表示します。</p></div></article>
+      <article><span>02</span><div><strong>双方のHiだけが会話の合図</strong><p>一方的なDMは届かず、会話は最大15分です。</p></div></article>
+      <article><span>03</span><div><strong>ライダー交流に限定</strong><p>恋愛・性的勧誘、営業、嫌がらせ、危険運転を禁止します。</p></div></article>
+    </div>
+    <form id="onboarding-form">
+      <div class="mock-verification"><svg class="icon"><use href="#icon-shield"></use></svg><span><strong>電話番号認証デモ</strong><small>実際のSMSや本人確認は行いません</small></span><b>MOCK</b></div>
+      <label class="consent-check"><input type="checkbox" id="age-confirm"><span>私は18歳以上です</span></label>
+      <label class="consent-check"><input type="checkbox" id="rules-confirm"><span>コミュニティガイドラインと安全ルールに同意します</span></label>
+      <button class="primary-button primary-button--wide" type="submit" id="onboarding-button" disabled>デモをはじめる</button>
+    </form>
+  </dialog>
+
+  <dialog class="partner-dialog" id="partner-dialog" aria-labelledby="partner-dialog-title">
+    <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="店舗管理画面デモを閉じる"><svg class="icon"><use href="#icon-close"></use></svg></button>
+    <header class="partner-header"><div><p class="section-kicker">PARTNER CONSOLE / DEMO</p><h2 id="partner-dialog-title">湘南ライダーベース</h2><p>個人を追跡しない、5件以上の匿名集計だけを表示します。</p></div><span>PR MODEL</span></header>
+    <div class="partner-metrics">
+      <article><small>本日の検証済みチェックイン</small><strong>18</strong><span>前週同曜日 +4</span></article>
+      <article><small>クーポン表示</small><strong>9</strong><span>表示率 50%</span></article>
+      <article><small>クーポン利用</small><strong>6</strong><span>利用率 67%</span></article>
+      <article><small>安全な挨拶</small><strong>5</strong><span>双方回答のみ</span></article>
+    </div>
+    <section class="partner-capacity"><div><strong>現在の容量</strong><span>3 / 20台 · 余裕あり</span></div><div class="capacity-bar"><span style="width:15%"></span></div></section>
+    <section class="partner-privacy"><svg class="icon"><use href="#icon-shield"></use></svg><p><strong>店舗には共有しないもの</strong>ユーザー名、写真、メッセージ、電話番号、正確な座標・来店時刻</p></section>
+    <section class="pricing-hypothesis"><span>PRICE HYPOTHESIS</span><strong>Growth ¥24,800 / 月</strong><p>60日PoC後の検証価格。イベント掲載、クーポン、匿名時間帯レポートを含みます。</p><button type="button" id="partner-interest-button">有料PoCに関心がある（デモ）</button></section>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-icon">✓</span><p id="toast-message"></p><button type="button" id="toast-action" hidden></button>
+  </div>
+
+  <noscript>Share Locationを利用するにはJavaScriptを有効にしてください。</noscript>
   <script src="main.js"></script>
-  <script>
-    const steps = document.querySelectorAll(".step");
-  
-    const observer = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.style.opacity = 1;
-            entry.target.style.transform = "translateY(0)";
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-  
-    steps.forEach(step => observer.observe(step));
-  </script>
-  
 </body>
 </html>

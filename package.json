@@ -1,0 +1,13 @@
+{
+  "name": "share-location-prototype",
+  "version": "3.0.0",
+  "private": true,
+  "description": "同じSpotへの短時間チェックインと相互Hiを検証するShare Location事業プロトタイプ",
+  "scripts": {
+    "serve": "php -S 127.0.0.1:4173 router.php",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1"
+  }
+}
