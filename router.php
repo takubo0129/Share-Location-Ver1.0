@@ -4,9 +4,12 @@ declare(strict_types=1);
 // Serve only the prototype, even when legacy exercises or dotfiles exist beside it.
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 $files = [
+    '/vendor/leaflet.js', '/vendor/leaflet.css', '/src/ride.css', '/src/venues.js',
+    '/src/elevation.js', '/src/geography.js', '/src/basemap.js', '/src/profile.js', '/src/demo.js',
     '/index.html', '/style.css', '/main.js', '/src/map.js', '/src/catalog.js',
     '/src/photo.js', '/src/spot.js', '/src/storage.js', '/src/dialogs.css', '/src/views.css',
     '/mountain-road.webp', '/step1.webp', '/step3.webp', '/step4.webp',
+    '/assets/aya.webp', '/assets/yuma.webp', '/assets/ren.webp', '/assets/sample.webp',
     '/assets/mark.svg', '/assets/kanagawa.webp', '/assets/shonan.webp',
     '/assets/miyagase.webp', '/assets/hakone.webp', '/assets/cafe.webp',
 ];
@@ -15,6 +18,9 @@ header("Content-Security-Policy: default-src 'none'; script-src 'self'; style-sr
 header("X-Content-Type-Options: nosniff");
 header("Referrer-Policy: no-referrer");
 header("Permissions-Policy: geolocation=(self), microphone=(), camera=()");
+// Exercise the same relative URLs under the repository's GitHub Pages path.
+$prefix = '/Share-Location-Ver1.0/';
+if (str_starts_with($path, $prefix)) $path = substr($path, strlen($prefix) - 1);
 if ($path === '/') $path = '/index.html';
 if (!in_array($_SERVER['REQUEST_METHOD'], ['GET', 'HEAD'], true) || !in_array($path, $files, true)) {
     http_response_code(404);

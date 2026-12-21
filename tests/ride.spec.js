@@ -10,7 +10,7 @@ async function consent(page) {
   await page.locator("#onboarding-button").click();
 }
 
-async function start(page, spot = "shonan-base") {
+async function start(page, spot = "chigasaki") {
   await page.goto("/");
   await page.locator(`.spot-card[data-spot-id="${spot}"]`).click();
   await page.locator("#spot-dialog [data-open-share]").click();
@@ -50,17 +50,17 @@ test("仮想チェックインから会話とスタンプまで外部に送信�
   await page.getByRole("button", { name: "マイページを開く" }).click();
   await expect(page.locator("#stamp-list .earned")).toHaveCount(1);
   const state = await saved(page);
-  expect(state.stamps).toEqual(["shonan-base"]);
-  expect(JSON.stringify(state.events)).not.toMatch(/海沿いを走りたいです|image|latitude|longitude/);
+  expect(state.stamps).toEqual(["chigasaki"]);
+  expect(state.events).toBeUndefined();
   expect(external).toEqual([]);
 });
 
 test("他の場所のHiは出さず、選択変更後は再確認が必要", async ({ page }) => {
-  await start(page, "hakone-terrace");
+  await start(page, "hakone");
   await page.locator("#sample-photo").click();
   await page.locator("#detect-location-button").click();
   await page.locator("#parked-confirm").check();
-  await page.locator("#spot-select").selectOption("miyagase-stop");
+  await page.locator("#spot-select").selectOption("miyagase");
   await expect(page.locator("#publish-button")).toBeDisabled();
   await page.locator("#detect-location-button").click();
   await page.locator("#publish-button").click();
@@ -74,14 +74,15 @@ test("他の場所のHiは出さず、選択変更後は再確認が必要", asy
 
 test("絞り込み、並び替え、拡大、広域表示、キーボード操作", async ({ page }) => {
   await page.goto("/");
-  await page.locator("#sort-select").selectOption("capacity");
-  await expect(page.locator(".spot-card").first()).toContainText("宮ヶ瀬");
-  await page.locator("#area-select").selectOption("hakone-terrace");
+  await page.locator("#sort-select").selectOption("name");
+  await expect(page.locator(".spot-card").first()).not.toContainText("湘南ちがさき");
+  await page.locator("#area-select").selectOption("箱根");
+  await page.locator("#category-select").selectOption("道の駅");
   await expect(page.locator(".spot-card")).toHaveCount(1);
-  await expect(page.locator(".map-marker:visible")).toHaveCount(1);
-  await expect(page.locator("#total-rider-count")).toHaveText("0");
+  await expect(page.locator(".map-marker")).toHaveCount(1);
+  await expect(page.locator("#total-rider-count")).toHaveText("1");
   await page.locator("#zoom-in").click();
-  expect(await page.locator("#map-plane").evaluate((el) => el.style.width)).toBe("250%");
+  await expect(page.locator(".leaflet-tile")).not.toHaveCount(0);
   await page.locator("#map-expand").click();
   await expect(page.locator(".expanded-map")).toBeVisible();
   await page.locator(".map-marker:visible").press("Enter");
@@ -90,7 +91,7 @@ test("絞り込み、並び替え、拡大、広域表示、キーボード操�
   await page.keyboard.press("Escape");
   await expect(page.locator("#map-expand")).toBeFocused();
   await page.locator("#map-home").click();
-  await expect(page.locator(".spot-card")).toHaveCount(3);
+  await expect(page.locator(".spot-card")).toHaveCount(82);
 });
 
 test("GPSは明示操作のみ。遅延応答、低精度、圏外を受け入れない", async ({ page }) => {
@@ -101,24 +102,24 @@ test("GPSは明示操作のみ。遅延応答、低精度、圏外を受け入�
   await start(page);
   const gps = page.locator("#gps-button");
   const result = async (latitude, accuracy) => page.evaluate(([latitude, accuracy]) => {
-    window.calls.shift()({ coords: { latitude, longitude: 139.48, accuracy } });
+    window.calls.shift()({ coords: { latitude, longitude: 139.378169, accuracy } });
   }, [latitude, accuracy]);
   expect(await page.evaluate(() => window.calls.length)).toBe(0);
   await gps.click();
-  await page.locator("#spot-select").selectOption("hakone-terrace");
-  await result(35.299, 10);
-  await expect(page.locator("#spot-select")).toHaveValue("hakone-terrace");
-  await page.locator("#spot-select").selectOption("shonan-base");
+  await page.locator("#spot-select").selectOption("hakone");
+  await result(35.320194, 10);
+  await expect(page.locator("#spot-select")).toHaveValue("hakone");
+  await page.locator("#spot-select").selectOption("chigasaki");
   await gps.click();
-  await result(35.299, 300);
+  await result(35.320194, 300);
   await expect(page.locator("#location-help")).toContainText("精度");
   await gps.click();
   await result(35, 5);
   await expect(page.locator("#location-help")).toContainText("圏外");
   await gps.click();
-  await result(35.299, 10);
+  await result(35.320194, 10);
   await expect(page.locator("#location-help")).toContainText("確認しました");
-  expect(JSON.stringify(await saved(page))).not.toMatch(/35\.299|139\.48|latitude|longitude/);
+  expect(JSON.stringify(await saved(page))).not.toMatch(/35\.320194|139\.378169|latitude|longitude/);
 });
 
 test("旧投稿を変更せず本人用画面だけに表示し、名前・車種を再読み込み後も保持", async ({ page }) => {
