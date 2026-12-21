@@ -1,0 +1,13 @@
+node_modules/
+playwright-report/
+test-results/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+data.txt
+# Local drafts of the early PHP exercise are kept on the backup branch.
+/index.php
+/post.php
